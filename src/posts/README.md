@@ -29,3 +29,8 @@ draft: false
 
 A header photo: put a line `[image: description of the photo]` where it should go, and save
 the photo as `src/images/<file-name-of-the-post>.jpg`.
+
+## Scheduling a post
+
+Give it a future `date:` and `draft: false`. It stays off the live site until that date
+(UTC); a daily build at 13:00 UTC puts it up. The preview always shows it.

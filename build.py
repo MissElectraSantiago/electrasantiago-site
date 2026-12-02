@@ -84,6 +84,10 @@ def load_posts():
         meta["draft"] = meta.get("draft", "false").lower() == "true"
         if meta["draft"] and not PREVIEW:
             continue
+        # Scheduled posts: a post dated in the future stays off the live site until its
+        # date (UTC). The daily scheduled build in .github/workflows/build.yml publishes it.
+        if not PREVIEW and meta.get("date", "") > TODAY:
+            continue
         for key in ("title", "date", "description"):
             if not meta.get(key):
                 raise SystemExit(f"{f.name}: front matter needs '{key}'")

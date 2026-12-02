@@ -1,12 +1,12 @@
 ---
 title: "How to Prepare for Your First Online Femdom Session"
-date: 2026-11-24
+date: 2026-12-09
 description: "Booking your first online femdom session? How to choose a length, write your interests and limits, set up your space, and arrive ready to obey."
-draft: true
+draft: false
 ---
 Booking a session is the easy part. Arriving ready is where most first timers fall apart.
 
-I can tell within the first minute whether you prepared. The ones who did are calm, focused, already halfway down. The ones who didn't are fumbling with lighting, apologising for the noise in the next room, and wasting the minutes they paid for. Let me make sure you're the first kind.
+I can tell within the first minute whether you prepared. The ones who did are calm, focused, already halfway down. The ones who didn't are fumbling with lighting, apologizing for the noise in the next room, and wasting the minutes they paid for. Let me make sure you're the first kind.
 
 ### Choose the length honestly
 

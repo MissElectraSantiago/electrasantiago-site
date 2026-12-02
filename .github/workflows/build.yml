@@ -5,6 +5,10 @@ name: Build site
 on:
   push:
     branches: [main]
+  # Daily rebuild at 13:00 UTC (8 AM US Eastern, midnight Sydney) so posts dated
+  # in the future go live on their date.
+  schedule:
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 permissions:
