@@ -38,6 +38,17 @@ FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 RTA = "RTA-5042-1996-1400-1577-RTA"
 
 
+def icon_links():
+    """Favicon links. The live site serves real files from its root (src/static), which Google
+    needs for the icon in search results; the preview keeps the inline icon."""
+    if PREVIEW:
+        return f'<link rel="icon" href="{FAVICON}">'
+    return ('<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+            '<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">\n'
+            '<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">\n'
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">')
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -369,7 +380,7 @@ def head_tags(meta, posts, post=None, og_type="website"):
 <meta name="twitter:title" content="{esc(meta["title"])}">
 <meta name="twitter:description" content="{esc(meta["description"])}">
 <meta name="twitter:image" content="{img}">
-<link rel="icon" href="{FAVICON}">
+{icon_links()}
 <link rel="alternate" type="application/rss+xml" title="Electra Santiago blog" href="{BASE}/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -505,6 +516,7 @@ HTACCESS = r"""# Hostinger / Apache
 Options -MultiViews
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .js .css .xml .txt
+AddType image/x-icon .ico
 RewriteEngine On
 
 # One canonical address: https, no www (only on the real domain, so a
@@ -540,6 +552,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 month"
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
 </IfModule>
