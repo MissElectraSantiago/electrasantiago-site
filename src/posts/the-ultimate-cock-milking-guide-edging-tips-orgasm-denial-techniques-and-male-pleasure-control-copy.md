@@ -8,6 +8,8 @@ As the Dominant partner, control is your currency. Orgasm denial, holding him on
 
 This is written from the perspective of myself as a female top, who primarily plays with male bottoms. Feel free to insert whatever pronouns apply to you and your partner!
 
+New to milking, or on the receiving end? Start with [What Is Cock Milking? A Dominatrix Explains](/what-is-cock-milking).
+
 ### Starting Slow: The Art of Initial Tease
 Begin with a touch lighter than you think necessary, feather-soft against his skin, barely grazing the sensitive undersides of his thighs or the base of his shaft. Let your fingertips hover, tracing invisible lines that promise more but deliver only whispers of sensation. Lean down close, lips parting as if to envelop his throbbing tip in your warm mouth, only to pull away with a knowing smile, leaving him arching in vain desperation.
 
