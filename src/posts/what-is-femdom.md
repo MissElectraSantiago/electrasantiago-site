@@ -10,7 +10,7 @@ That is the whole idea in one sentence. Everything else is how it is done, and w
 
 ### What does femdom mean?
 
-The word is simply "female" and "domination" pushed together. You will see it written as femdom, FemDom or FLD, and you will hear the woman in charge called a Domme, a Mistress, a Goddess or a Dominatrix.
+The word is simply "female" and "domination" pushed together. You will see it written as femdom or FemDom, and you will hear the woman in charge called a Domme, a Mistress, a Goddess or a Dominatrix.
 
 What femdom means in practice is a power exchange. One person agrees to hold the power, the other agrees to hand it over, and both agree on the limits before anything starts. It can last an hour, a weekend or a whole relationship. It can involve rope, latex and a strict list of rules, or nothing more than a look across a dinner table that tells him exactly where he stands.
 
