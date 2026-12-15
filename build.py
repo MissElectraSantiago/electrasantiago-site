@@ -328,7 +328,7 @@ def footer():
     <div class="legal">
       <p>© {year} Electra Santiago. All performers are 18 or older. Adults only.</p>
       <p class="foot-links"><a href="/press">Press</a> · <a href="/gallery">Gallery</a> · <a href="/creator-resources">Creator resources</a> · <a href="/mentorship-for-creators">Mentorship</a></p>
-      <p class="foot-links">Colleagues: <a href="https://athiedoll.com">Princess Athie Doll</a> · <a href="https://yourmominatrix.com">The Mominatrix</a> · <a href="https://www.mistresslillithmelbourne.com">Mistress Lillith Melbourne</a></p>
+      <p class="foot-links">Colleagues: <a href="https://athiedoll.com">Princess Athie Doll</a> · <a href="https://yourmominatrix.com">The Mominatrix</a> · <a href="https://www.mistresslillithmelbourne.com">Mistress Lillith Melbourne</a> · <a href="https://www.twistedmusedominatrix.com/">Twisted Muse</a></p>
     </div>
   </div>
 </footer>'''
