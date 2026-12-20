@@ -2,6 +2,7 @@
 title: "How to Top With Authority: The Complete Pegging Starter Guide"
 date: 2025-07-28
 description: "A beginner's strap-on and pegging guide for tops: harness fit, lube, warming up, entry, rhythm, reading your partner, cleanup and aftercare."
+search_title: "Pegging Guide for Tops: Strap-On Basics | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

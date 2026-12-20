@@ -2,6 +2,7 @@
 title: "Pegging Obedience Training: A Femdom Story of Total Surrender"
 date: 2025-11-15
 description: "A femdom pegging story told straight to you: the harness, the slow stretch, the moment your body gives in, and why you'll crawl back for more."
+search_title: "Pegging Obedience: A Femdom Story | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

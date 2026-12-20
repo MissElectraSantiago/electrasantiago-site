@@ -2,6 +2,7 @@
 title: "Chastity Training for Beginners: Your First Cage, Your First Week"
 date: 2026-12-23
 description: "New to chastity? A Dominatrix's beginner guide to choosing a cage, getting the fit right, building up wear time safely, and surrendering the key."
+search_title: "Chastity Training for Beginners | Electra Santiago"
 draft: false
 ---
 Chastity is the simplest form of control there is. A cage, a lock, and a key that isn't yours.

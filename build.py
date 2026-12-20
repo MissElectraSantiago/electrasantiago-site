@@ -580,7 +580,7 @@ def main():
         entries.append((meta["path"], TODAY, meta.get("priority", "0.6")))
 
     for p in posts:
-        meta = {"path": f"/{p['slug']}", "title": f"{p['title']} | Electra Santiago",
+        meta = {"path": f"/{p['slug']}", "title": p.get("search_title") or f"{p['title']} | Electra Santiago",
                 "description": seo_desc(p["description"]), "schema": ["post", "breadcrumb"], "crumb": p["title"]}
         body = expand(post_body(p, posts), posts)
         (OUT / f"{p['slug']}.html").write_text(page_doc(meta, body, posts, post=p, og_type="article"),

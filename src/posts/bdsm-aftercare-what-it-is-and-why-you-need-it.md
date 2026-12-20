@@ -2,6 +2,7 @@
 title: "BDSM Aftercare: What It Is and Why You Need It"
 date: 2026-12-30
 description: "What is BDSM aftercare? A Dominatrix explains what subs and Dommes need after a scene, how to handle sub drop, and how aftercare works online."
+search_title: "What Is BDSM Aftercare? | Electra Santiago"
 draft: false
 ---
 The scene ends. Your heart is still racing, your mind is still somewhere else, and for a moment you don't quite know who you are without the commands.

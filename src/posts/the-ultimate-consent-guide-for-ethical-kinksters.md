@@ -2,6 +2,7 @@
 title: "The Ultimate Consent Guide for Ethical Kinksters"
 date: 2025-12-02
 description: "A no-nonsense guide to consent in kink: negotiating scenes, safewords, subspace, coercion, aftercare, and what to do when something goes wrong."
+search_title: "BDSM Consent Guide for Ethical Kinksters | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

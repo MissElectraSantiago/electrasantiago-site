@@ -21,6 +21,8 @@ draft: false
    `[link text](/online-fetish-domination)`.
 4. Optional extras in the top block: `image: /images/my-photo.jpg` (social preview image)
    and `updated: 2026-12-08` (if you revise it later).
+   `search_title: "Short Title | Electra Santiago"` sets the Google title (keep it to 60 characters);
+   without it the title is the headline plus " | Electra Santiago".
 5. Run `python3 build.py`. The post appears on the blog page, the home page (if it's
    one of the newest three), the sitemap and the RSS feed, with its own search title,
    description, Open Graph tags and article structured data.

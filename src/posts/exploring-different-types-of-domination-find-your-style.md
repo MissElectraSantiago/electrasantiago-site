@@ -2,6 +2,7 @@
 title: "Exploring Different Types of Domination: Find Your Style"
 date: 2024-12-03
 description: "Sensual, mental, physical, financial, FLR and more: a Dominatrix's guide to the types of domination in BDSM, and how to find the style that fits you."
+search_title: "Types of Domination: Find Your Style | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

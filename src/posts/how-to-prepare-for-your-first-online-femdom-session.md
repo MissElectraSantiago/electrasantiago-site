@@ -2,6 +2,7 @@
 title: "How to Prepare for Your First Online Femdom Session"
 date: 2026-12-09
 description: "Booking your first online femdom session? How to choose a length, write your interests and limits, set up your space, and arrive ready to obey."
+search_title: "First Online Femdom Session Guide | Electra Santiago"
 draft: false
 ---
 Booking a session is the easy part. Arriving ready is where most first timers fall apart.

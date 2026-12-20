@@ -2,6 +2,7 @@
 title: "Debunking BDSM Myths: Separating Fact from Fiction"
 date: 2024-12-03
 description: "Is BDSM abuse? Is it all about pain? A Dominatrix debunks seven common BDSM myths about pain, consent, submissives and mental health."
+search_title: "BDSM Myths Debunked: Fact vs Fiction | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

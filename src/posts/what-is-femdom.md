@@ -2,6 +2,7 @@
 title: "What Is Femdom? A Dominatrix Explains Female Domination"
 date: 2026-12-13
 description: "What is femdom? A Dominatrix explains what female domination means, why men crave it, the most popular femdom kinks, and how to try it safely, in person or online."
+search_title: "What Is Femdom? A Dominatrix Explains | Electra Santiago"
 draft: false
 ---
 Femdom is short for female domination. A woman takes control, and a man (or anyone who loves to submit) gives it to her. She leads. He follows. And both of them want it that way.

@@ -2,6 +2,7 @@
 title: "How Much Does a Dominatrix Cost? What You're Really Paying For"
 date: 2026-12-16
 description: "How much does a Dominatrix cost? What sets pro domme rates, what you get for them, my online session prices, and how to book without wasting a cent."
+search_title: "How Much Does a Dominatrix Cost? | Electra Santiago"
 draft: false
 ---
 A good Dominatrix is not cheap. If she were, you wouldn't trust her with your mind.

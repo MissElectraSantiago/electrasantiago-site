@@ -2,6 +2,7 @@
 title: "The Beginner's Guide to BDSM: Understanding Power Dynamics"
 date: 2024-12-03
 description: "New to BDSM? A Dominatrix's beginner's guide to power dynamics: roles, communication, negotiating a scene, safewords, aftercare and how to start small."
+search_title: "Beginner's Guide to BDSM: Power Dynamics | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

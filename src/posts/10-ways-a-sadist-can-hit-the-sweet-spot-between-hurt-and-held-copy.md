@@ -2,6 +2,7 @@
 title: "Safe Sadism Explained: How a True Sadist Balances Intensity, Consent, and Care"
 date: 2025-11-18
 description: "The green flags of a safe sadist: how a skilled, caring sadist reads your body, checks in, honors your safeword and blends the hurt with feeling held."
+search_title: "Safe Sadism: Signs of a Caring Sadist | Electra Santiago"
 updated: 2026-12-20
 draft: false
 ---

@@ -2,6 +2,7 @@
 title: "What Is Findom? A Dominatrix Explains Financial Domination"
 date: 2026-12-02
 description: "What is findom? A professional Dominatrix explains financial domination: why it thrills you, how tributes work, and how to serve without wrecking your life."
+search_title: "What Is Findom? A Dominatrix Explains | Electra Santiago"
 draft: false
 ---
 Findom is short for financial domination. You give money to a Dominant, and the giving is the point.
