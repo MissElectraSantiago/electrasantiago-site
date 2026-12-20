@@ -1,10 +1,13 @@
 ---
 title: "How to Top With Authority: The Complete Pegging Starter Guide"
 date: 2025-07-28
-description: "Learn how to top with confidence in this beginner strap-on and pegging guide. Covers harness basics, fit, communication, and femdom-friendly topping techniques."
+description: "A beginner's strap-on and pegging guide for tops: harness fit, lube, warming up, entry, rhythm, reading your partner, cleanup and aftercare."
+updated: 2026-12-20
 draft: false
 ---
 [image: two smiling women in colourful outfits wearing strap-ons, standing over a masked submissive on a bed, shot from above]
+
+Wearing the strap is power. Using it well is skill. Whether you are a Domme taking your first sub or a partner who wants to do this right, these are the steps I want you to follow, from prepping your gear to the last moment of aftercare.
 
 **1. Prep the Gear**\
 • Wash your harness and toy with a gentle fragrance free soap\
@@ -84,3 +87,6 @@ draft: false
 • Store harness and toy in a cool dry place ready for next time
 
 Practice these steps. Stay attentive, and keep communication open. A skilled caring top ensures every session is safe, and unforgettable!
+
+### Keep Reading
+Send your bottom [How to Bottom Right](/how-to-bottom-right-a-practical-pegging-and-bdsm-guide) so he arrives clean, slick and ready. Then read [Pegging Obedience Training](/pegging-obedience-training-a-femdom-guide-to-mental-surrender) to see what all this preparation is for, and [my consent guide](/the-ultimate-consent-guide-for-ethical-kinksters) to keep every scene safe.

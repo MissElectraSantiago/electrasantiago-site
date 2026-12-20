@@ -1,10 +1,13 @@
 ---
 title: "How to Bottom Right: A Practical Pegging & BDSM Guide"
 date: 2025-08-01
-description: "Learn how to bottom safely and confidently with this comprehensive pegging and femdom training guide for submissives. Includes BDSM basics, mindset tips, and preparation techniques."
+description: "A Dominatrix's pegging guide for bottoms: how to clean out, which lube to use, the best beginner positions, and how to train your body to take more."
+updated: 2026-12-20
 draft: false
 ---
 [image: a cuffed submissive with hands behind his head kneeling at the feet of a Domme in a black lace-up skirt, in front of a graffiti wall]
+
+You want to be pegged. Good. Wanting it is the easy part. Arriving ready is what separates a sub I enjoy from one I don't waste my time on. This is your checklist: cleaning out, lube, toys, positions, and training your body to take more. Read it twice.
 
 ### 🧼 Cleaning Out (Douching 101)
 - Use a **bulb-style anal douche** with *lukewarm* water
@@ -66,3 +69,6 @@ I’m not going to waste my time on an unprepared hole.
 
 Be clean. Be slick. Be ready.\
 Mistress will handle the rest.
+
+### Keep Reading
+Your Domme needs a guide too, so send her [How to Top With Authority](/how-to-top-with-authority-the-complete-pegging-starter-guide). Want to know where this training leads? Read [Pegging Obedience Training](/pegging-obedience-training-a-femdom-guide-to-mental-surrender), then watch my full clips [on my clip stores](/gallery#videos).

@@ -2,7 +2,7 @@
 title: "Cock Milking & Edging Guide: How to Milk, Edge and Deny Him"
 date: 2025-11-28
 description: "How to milk and edge him: a Dominatrix's step-by-step cock milking guide to teasing, edging and orgasm denial, from the first touch to the final release."
-updated: 2026-12-13
+updated: 2026-12-20
 draft: false
 ---
 As the Dominant partner, control is your currency. Orgasm denial, holding him on the brink, is a classic power move in BDSM. Done right, it builds incredible tension: every slow stroke and tease loads dopamine into his system so that the final release shatters any restraint. In a scene, withholding the orgasm becomes a form of erotic play. This goes beyond mere cruelty. It is a deliberate art. Each second you delay, the anticipation grows, and when permission to climax finally comes (if at all), the intensity is magnified. Remember: you are in charge of his pleasure and pain alike, so wield every moment of his arousal with purpose.
@@ -78,3 +78,6 @@ So the closer he gets and the longer he’s held back, the more intense his crav
 **Debrief:** Later, discuss the experience. Ask what cues he noticed or found most intense. This communication enhances trust for the next time you take him to the edge.
 
 Edging is a thrilling interplay of body and mind. Your confident, intelligent command will keep him yearning on the precipice of release. Every subtle cue you perceive, every tool you choose, and every pause you impose serves to deepen his surrender. By mastering these techniques and cautions, you turn orgasm denial into an art of ultimate control and pleasure, crafting an experience that lingers in memory long after.
+
+### Keep Reading
+Want to feel how it plays out? Read [The Femdom Cock Milking Session](/the-femdom-cock-milking-session-orgasm-edging-control), or watch my full milking clips [on my clip stores](/gallery#videos). New to the dynamic behind all this? Start with [What Is Femdom?](/what-is-femdom)

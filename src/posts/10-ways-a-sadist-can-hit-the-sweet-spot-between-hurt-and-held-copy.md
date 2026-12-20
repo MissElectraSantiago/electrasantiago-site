@@ -1,7 +1,8 @@
 ---
 title: "Safe Sadism Explained: How a True Sadist Balances Intensity, Consent, and Care"
 date: 2025-11-18
-description: "Learn the signs of a competent, caring sadist in BDSM. A guide to safe intensity, emotional literacy, consent, and the art of blending hurt with genuine attunement."
+description: "The green flags of a safe sadist: how a skilled, caring sadist reads your body, checks in, honors your safeword and blends the hurt with feeling held."
+updated: 2026-12-20
 draft: false
 ---
 There’s a kind of sadist who makes you flinch.\
@@ -48,6 +49,8 @@ Aftercare isn’t an afterthought. They don’t vanish once you’ve broken. The
 Some people just want to hurt you.\
 A good sadist wants to feel you while they do it.\
 And that’s the difference.
+
+Every one of these flags rests on the same foundation. If you want to know what it looks like in full, read [my consent guide for ethical kinksters](/the-ultimate-consent-guide-for-ethical-kinksters), and [why submission is a gift](/why-bdsm-submission-is-a-gift-the-psychology-of-trust-vulnerability-and-power-exchange-in-femdom) that a good sadist never takes for granted.
 
 Tell me\
 What are your green flags for sadists?\

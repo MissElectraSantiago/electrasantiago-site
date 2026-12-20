@@ -1,7 +1,8 @@
 ---
-title: "Pegging Obedience Training: A Femdom Guide to Mental Surrender"
+title: "Pegging Obedience Training: A Femdom Story of Total Surrender"
 date: 2025-11-15
-description: "Experience a brutal pegging domination scenario where control, humiliation, and psychological obedience blend into total surrender under an unshakeable femdom authority."
+description: "A femdom pegging story told straight to you: the harness, the slow stretch, the moment your body gives in, and why you'll crawl back for more."
+updated: 2026-12-20
 draft: false
 ---
 [image: Electra Santiago in black latex reclining beside a submissive in a full black latex suit, against a dark teal backdrop]
@@ -17,3 +18,6 @@ I lean over your back, my full breasts pressing against your sweat-slick skin, a
 I reach down suddenly and grab your throbbing cock, just once, my gloved hand squeezing the base in a cruel tease that sends fire through you. You lose it completely—cum spills everywhere in hot, thick ropes, your whole body shuddering in ruined ecstasy as I keep driving into you without pause. I don’t let up; I fuck you through the waves of your orgasm, hammering your oversensitive ass until you collapse forward, legs trembling like jelly, until you can’t take anymore and sob my name in broken devotion.
 
 When I finally pull out with a slick, obscene pop, your ass is raw and gaping, a slick, ruined rosebud winking empty in the air, your body wrecked and spent, your cock drained to the last drop. You’re utterly ruined, transformed into my perfect toy, and the best part? You’ll crawl back on your knees for more, because nothing else will ever satisfy after I’ve split you open on my cock, leaving you forever marked by my dominance.
+
+### Want More?
+Watch my full femdom clips [on my clip stores](/gallery#videos), or [request a custom video](/online-fetish-domination#custom) built around your own fantasy. Never been pegged? Prepare properly first with [How to Bottom Right](/how-to-bottom-right-a-practical-pegging-and-bdsm-guide).
