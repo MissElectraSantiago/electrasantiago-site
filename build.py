@@ -485,7 +485,7 @@ def post_body(p, posts):
     <div class="prose post-body">{p["html"]}</div>
     <div class="card">
       <p class="eyebrow">Go deeper</p>
-      <p>Book a <a href="/online-fetish-domination">private video session</a>, request a <a href="/online-fetish-domination#custom">custom video</a>, or join my <a href="{SITE["telegram"]}" rel="noopener">Telegram</a> for updates.</p>
+      <p>New here? Meet <a href="/professional-online-dominatrix">your online Dominatrix</a>. Book a <a href="/online-fetish-domination">private video session</a>, request a <a href="/online-fetish-domination#custom">custom video</a>, or join my <a href="{SITE["telegram"]}" rel="noopener">Telegram</a> for updates.</p>
     </div>
   </div>
 </article>
