@@ -390,6 +390,7 @@ html::after {
 
 /* Hero photo: a separate phone crop keeps the face above the title */
 .hero-media picture { display: block; width: 100%; height: 100%; }
+.hero-media video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 /* Wide screens: anchor the photo's left edge so the subject sits right of the title */
 .hero-media img { object-position: 0% 30%; }
 /* Phones: portrait crop with the face at the top, title kept below it */

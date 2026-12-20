@@ -519,6 +519,7 @@ Options -MultiViews
 AddDefaultCharset UTF-8
 AddCharset UTF-8 .js .css .xml .txt
 AddType image/x-icon .ico
+AddType video/mp4 .mp4
 RewriteEngine On
 
 # One canonical address: https, no www (only on the real domain, so a
