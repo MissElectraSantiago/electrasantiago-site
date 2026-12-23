@@ -112,7 +112,7 @@ class Host:
     def names(self, sub):
         self._cd(sub)
         try:
-            return set(self.ftp.nlst())
+            return {n.rsplit("/", 1)[-1] for n in self.ftp.nlst()}
         except ftplib.error_perm:
             return set()
 
