@@ -17,6 +17,7 @@ import ftplib
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import tempfile
@@ -75,7 +76,12 @@ def make_preview(src, out):
 class Host:
     def __init__(self):
         host = re.sub(r"^[a-z]+://", "", os.environ["FTP_HOST"].strip()).strip("/")
-        self.ftp = ftplib.FTP_TLS(host, timeout=120)
+        # GitHub's runners can't reach IPv6 hosts, so connect over IPv4
+        ip = (os.environ.get("FTP_SERVER_IP") or "").strip() or \
+            socket.getaddrinfo(host, 21, socket.AF_INET, socket.SOCK_STREAM)[0][4][0]
+        print(f"Release media: connecting to the web host over FTP")
+        self.ftp = ftplib.FTP_TLS(timeout=60)
+        self.ftp.connect(ip, 21)
         self.ftp.login(os.environ["FTP_USER"].strip(), os.environ["FTP_PASSWORD"].strip())
         self.ftp.prot_p()
         self.base = (os.environ.get("FTP_MEDIA_DIR") or self._find_site_root() + "/media").strip("/")

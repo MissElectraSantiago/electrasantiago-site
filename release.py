@@ -121,19 +121,30 @@ def _sections(page_id):
         cursor = r.get("next_cursor")
 
 
+UPCOMING_DAYS = 45
+
+
 def from_notion(today, n):
-    body = {"filter": {"property": "Release Date", "date": {"on_or_before": today.isoformat()}},
-            "sorts": [{"property": "Release Date", "direction": "descending"}], "page_size": 40}
-    out = []
+    """Released clips (Release Date arrived, a store link) newest first, then clips coming
+    in the next UPCOMING_DAYS soonest first, n in all."""
+    until = today + dt.timedelta(days=UPCOMING_DAYS)
+    body = {"filter": {"property": "Release Date", "date": {"on_or_before": until.isoformat()}},
+            "sorts": [{"property": "Release Date", "direction": "descending"}], "page_size": 60}
+    released, upcoming = [], []
     for page in _query(body).get("results", []):
         props = page["properties"]
+        date = (props.get("Release Date", {}).get("date") or {}).get("start", "")[:10]
         links = {label: clean_url(_prop(props.get(key))) for key, label in STORES}
         links = {k: v for k, v in links.items() if v}
-        if not links:
+        soon = date > today.isoformat()
+        if not soon and not links:
             continue
+        (upcoming if soon else released).append((page, props, date, links))
+    out = []
+    for page, props, date, links in released + sorted(upcoming, key=lambda x: x[2]):
         sec = _sections(page["id"])
         key = page["id"].replace("-", "")
-        out.append({"date": (props.get("Release Date", {}).get("date") or {}).get("start", "")[:10],
+        out.append({"date": date, "upcoming": date > today.isoformat(),
                     "title": sec.get("manyvids title") or _prop(props.get("Title")),
                     "teaser": teaser(sec.get("description", "")),
                     "links": links, "key": key,
@@ -148,12 +159,14 @@ def from_notion(today, n):
 
 def from_file(path, today, n):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    due = [r for r in data.get("releases", [])
-           if r.get("date", "") <= today.isoformat() and any(clean_url(u) for u in r.get("links", {}).values())]
-    return sorted(due, key=lambda r: r["date"], reverse=True)[:n]
+    t, until = today.isoformat(), (today + dt.timedelta(days=UPCOMING_DAYS)).isoformat()
+    rows = data.get("releases", [])
+    due = [r for r in rows if r.get("date", "") <= t and any(clean_url(u) for u in r.get("links", {}).values())]
+    soon = [dict(r, upcoming=True) for r in rows if t < r.get("date", "") <= until]
+    return (sorted(due, key=lambda r: r["date"], reverse=True) + sorted(soon, key=lambda r: r["date"]))[:n]
 
 
-def recent(data_file, today=None, n=7):
+def recent(data_file, today=None, n=11):
     """Newest released clips first (the first one is the New release spot)."""
     today = today or today_ny()
     if os.environ.get("NOTION_TOKEN", "").strip():
@@ -175,7 +188,7 @@ def recent(data_file, today=None, n=7):
 
 
 def latest(data_file, today=None):
-    rels = recent(data_file, today, 1)
+    rels = [r for r in recent(data_file, today) if not r.get("upcoming")]
     return rels[0] if rels else None
 
 
@@ -234,6 +247,9 @@ def _thumb(rel, find_image_fn, image_fn):
     trailer = rel.get("trailer") or ""
     if key and key in MEDIA.get("trailers", []):
         trailer = f"/media/trailers/{key}.mp4"
+    if rel.get("upcoming") or first == "#":
+        return (f'<span class="clip-thumb" tabindex="0" data-trailer="{E(trailer)}" data-poster="{E(poster or "")}">'
+                f'{inner}<span class="clip-play" aria-hidden="true"></span></span>')
     return (f'<a class="clip-thumb" href="{E(first)}" rel="noopener" data-trailer="{E(trailer)}" data-poster="{E(poster or "")}">'
             f'{inner}<span class="clip-play" aria-hidden="true"></span></a>')
 
@@ -256,10 +272,15 @@ def render_recent(rels, find_image_fn, image_fn):
     """Grid of the releases before the newest one."""
     if not rels:
         return ""
-    cards = "".join(
-        f'<article class="clip-card">{_thumb(r, find_image_fn, image_fn)}<div class="clip-body">'
-        f'<p class="clip-meta small muted">Out <time datetime="{E(r["date"])}">{E(_when(r["date"]))}</time></p>'
-        f'<h3>{E(r["title"])}</h3>{_buttons(r, small=True)}</div></article>' for r in rels)
+    def card(r):
+        soon = r.get("upcoming")
+        meta = ("Coming " if soon else "Out ") + f'<time datetime="{E(r["date"])}">{E(_when(r["date"]))}</time>'
+        foot = ('<p class="small muted">Buy buttons appear on release day.</p>' if soon
+                else _buttons(r, small=True))
+        return (f'<article class="clip-card{" is-upcoming" if soon else ""}">{_thumb(r, find_image_fn, image_fn)}'
+                f'<div class="clip-body"><p class="clip-meta small muted">{meta}</p>'
+                f'<h3>{E(r["title"])}</h3>{foot}</div></article>')
+    cards = "".join(card(r) for r in rels)
     return ('<section class="section" id="recent-releases" aria-labelledby="recent-title"><div class="wrap stack-lg">'
             '<div class="stack"><p class="eyebrow">Recent releases</p><h2 id="recent-title">Fresh from my studio</h2>'
             '<p class="muted">Hover over a clip, or scroll to it on your phone, to watch the trailer. Then buy it and do as you&rsquo;re told.</p></div>'

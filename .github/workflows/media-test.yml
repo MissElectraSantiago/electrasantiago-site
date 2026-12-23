@@ -17,6 +17,7 @@ jobs:
       FTP_USER: ${{ secrets.FTP_USER }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       FTP_MEDIA_DIR: ${{ secrets.FTP_MEDIA_DIR }}
+      FTP_SERVER_IP: 212.1.208.57
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

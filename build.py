@@ -223,8 +223,10 @@ def expand(body, posts):
     body = body.replace("{{telegram_dm}}", SITE["telegram_dm"]).replace("{{telegram}}", SITE["telegram"]).replace("{{email}}", esc(SITE["email"]))
     if "{{latest_release}}" in body or "{{recent_releases}}" in body:
         rels = RECENT_RELEASES()
-        body = body.replace("{{latest_release}}", release.render(rels[0] if rels else None, find_image, image))
-        body = body.replace("{{recent_releases}}", release.render_recent(rels[1:], find_image, image)
+        out = [r for r in rels if not r.get("upcoming")]
+        rest = [r for r in rels if r is not (out[0] if out else None)]
+        body = body.replace("{{latest_release}}", release.render(out[0] if out else None, find_image, image))
+        body = body.replace("{{recent_releases}}", release.render_recent(rest, find_image, image)
                             + (release.TRAILER_JS if rels else ""))
     body = body.replace("{{mentorship_endpoint}}", esc(SITE["forms"]["mentorship_endpoint"]))
     return body

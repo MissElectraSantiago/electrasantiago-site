@@ -33,6 +33,8 @@ jobs:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          # the hosting server itself (the domain may point at Hostinger's CDN, which has no FTP)
+          FTP_SERVER_IP: 212.1.208.57
       - run: python build.py
         env:
           # Optional: lets the New release spot on /gallery read Notion (see release.py)
