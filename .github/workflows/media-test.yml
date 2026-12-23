@@ -33,6 +33,6 @@ jobs:
       - run: python tools/release_media.py
       - run: cat media-manifest.json || true
       - run: python build.py
-      - name: Release cards as built
+      - name: Release sections as built
         run: |
-          python -c "import re; s=open('public/gallery.html').read(); [print(m[:600]) for m in re.findall(r'<a class=.clip-thumb.*?</a>', s)]"
+          python -c "import re; s=open('public/gallery.html').read(); m=re.search(r'<section class=.section. id=.new-release.*?</script>', s, re.S); print('=====SECTIONS=====' + (m.group(0).replace(chr(10), ' ') if m else 'none') + '=====END=====')"
