@@ -290,10 +290,10 @@ def render_recent(rels, find_image_fn, image_fn):
 
 
 TRAILER_JS = """<script>(function(){var still=matchMedia("(prefers-reduced-motion: reduce)").matches,lite=navigator.connection&&navigator.connection.saveData;if(still||lite)return;
-var touch=matchMedia("(hover: none)").matches;
-function vid(a){var v=a.querySelector("video");if(v)return v;var src=a.getAttribute("data-trailer");if(!src)return null;v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";var p=a.getAttribute("data-poster");if(p)v.poster=p;v.src=src;v.className="clip-video";v.onerror=function(){v.remove();a.classList.remove("playing")};a.appendChild(v);return v}
-function on(a){var v=vid(a);if(!v)return;a.classList.add("playing");var p=v.play();if(p&&p.catch)p.catch(function(){})}
-function off(a){var v=a.querySelector("video");a.classList.remove("playing");if(v)v.pause()}
+var touch=matchMedia("(hover: none)").matches,HOLD=2500;
+function vid(a){var v=a.querySelector("video");if(v)return v;var src=a.getAttribute("data-trailer");if(!src)return null;v=document.createElement("video");v.muted=true;v.loop=!touch;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";var p=a.getAttribute("data-poster");if(p)v.poster=p;v.src=src;v.className="clip-video";v.onerror=function(){v.remove();a.classList.remove("playing")};v.addEventListener("playing",function(){if(a._want)a.classList.add("playing")});if(touch)v.addEventListener("ended",function(){a.classList.remove("playing")});a.appendChild(v);return v}
+function on(a){a._want=true;var v=vid(a);if(!v)return;if(touch)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function off(a){a._want=false;clearTimeout(a._t);var v=a.querySelector("video");a.classList.remove("playing");if(v)v.pause()}
 var all=document.querySelectorAll(".clip-thumb[data-trailer]:not([data-trailer=''])");
-if(touch&&"IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on(e.target):off(e.target)})},{threshold:.75});all.forEach(function(a){io.observe(a)})}
+if(touch&&"IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var a=e.target;if(e.isIntersecting){clearTimeout(a._t);a._t=setTimeout(function(){on(a)},HOLD)}else off(a)})},{threshold:.9});all.forEach(function(a){io.observe(a)})}
 else all.forEach(function(a){a.addEventListener("mouseenter",function(){on(a)});a.addEventListener("mouseleave",function(){off(a)});a.addEventListener("focus",function(){on(a)});a.addEventListener("blur",function(){off(a)})});})();</script>"""
