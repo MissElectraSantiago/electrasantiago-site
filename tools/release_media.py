@@ -3,14 +3,17 @@
 Runs in the "Build site" action before build.py. For each recent release that
 release.py finds in Notion, it takes the clip's Title Card Link and Trailer Link
 (Google Drive), makes a 640x360 cover and a silent 10-second preview, and uploads
-them by FTP to the web host (media/covers/<id>.jpg, media/trailers/<id>.mp4).
+them by FTP to the web host, into release-media/ beside public_html (a site
+deploy replaces public_html, so the files can't live inside it). The site serves
+them at /media/covers/<id>.jpg and /media/trailers/<id>.mp4 through
+src/static/release-media.php.
 The videos never go into GitHub. Files already on the host are skipped, so each
 clip is only processed once.
 
 It writes media-manifest.json for build.py: which covers and trailers are on the host.
 It does nothing (and never fails the build) unless these secrets are set:
   NOTION_TOKEN, GOOGLE_SERVICE_ACCOUNT_JSON, FTP_HOST, FTP_USER, FTP_PASSWORD
-Optional: FTP_MEDIA_DIR (folder on the host; default: media inside the site's public_html, found by itself), PREVIEW_START (seconds, default 1),
+Optional: FTP_MEDIA_DIR (folder on the host; default: release-media beside the site's public_html, found by itself), PREVIEW_START (seconds, default 1),
 PREVIEW_SECONDS (default 10).
 """
 import ftplib
@@ -21,6 +24,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,11 +84,21 @@ class Host:
         ip = (os.environ.get("FTP_SERVER_IP") or "").strip() or \
             socket.getaddrinfo(host, 21, socket.AF_INET, socket.SOCK_STREAM)[0][4][0]
         print(f"Release media: connecting to the web host over FTP")
-        self.ftp = ftplib.FTP_TLS(timeout=60)
-        self.ftp.connect(ip, 21)
-        self.ftp.login(os.environ["FTP_USER"].strip(), os.environ["FTP_PASSWORD"].strip())
-        self.ftp.prot_p()
-        self.base = (os.environ.get("FTP_MEDIA_DIR") or self._find_site_root() + "/media").strip("/")
+        for attempt in range(1, 4):
+            try:
+                self.ftp = ftplib.FTP_TLS(timeout=60)
+                self.ftp.connect(ip, 21)
+                self.ftp.login(os.environ["FTP_USER"].strip(), os.environ["FTP_PASSWORD"].strip())
+                self.ftp.prot_p()
+                break
+            except (OSError, ftplib.Error) as e:
+                print(f"Release media: FTP attempt {attempt} failed ({e})")
+                if attempt == 3:
+                    raise
+                time.sleep(20)
+        root = self._find_site_root()
+        parent = root.rsplit("/", 1)[0] if "/" in root else ""
+        self.base = (os.environ.get("FTP_MEDIA_DIR") or (parent + "/release-media")).strip("/")
         print(f"Release media: host folder {self.base}")
 
     def _find_site_root(self):
@@ -170,8 +184,22 @@ def main():
         "trailers": sorted(n[:-4] for n in trailers if n.endswith(".mp4"))}), encoding="utf-8")
 
 
+def assume_manifest():
+    """Host unreachable: list every release with Drive links, as earlier runs will have uploaded
+    them. A cover that turns out to be missing falls back to the title on the page."""
+    rels = [r for r in release.recent(ROOT / "src" / "data" / "releases.json") if r.get("key")]
+    MANIFEST.write_text(json.dumps({
+        "covers": sorted(r["key"] for r in rels if r.get("cover_src")),
+        "trailers": sorted(r["key"] for r in rels if r.get("trailer_src"))}), encoding="utf-8")
+
+
 if __name__ == "__main__":
     try:
         main()
     except Exception as e:  # never break the site build over the media
-        print(f"Release media: stopped ({e}); the gallery shows what it already has.")
+        print(f"Release media: stopped ({e}); the gallery uses the media already on the host.")
+        try:
+            if os.environ.get("NOTION_TOKEN", "").strip():
+                assume_manifest()
+        except Exception as e2:
+            print(f"Release media: couldn't list releases ({e2})")

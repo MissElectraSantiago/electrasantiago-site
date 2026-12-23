@@ -14,7 +14,9 @@ To build locally: `pip install markdown`, then `python3 build.py` (output in `pu
 
 `python3 build.py --preview` builds a self-contained preview into `preview/`.
 
-## Gallery release cards (/gallery)
+## Gallery release cards
+
+Covers and trailers are stored on the host in `release-media/` beside `public_html` (a deploy replaces `public_html`) and served at `/media/...` by `release-media.php`. (/gallery)
 - The New release spot and Recent releases grid come from Notion's Content Workflow (see `release.py`): the newest clips whose Release Date has arrived (New York date) and that have a store link, with a buy button for each store link.
 - `tools/release_media.py` makes each release's cover and a 10-second silent trailer preview from its Title Card Link and Trailer Link in Drive, and uploads them by FTP to `media/` on the web host (never into GitHub).
 - Secrets: NOTION_TOKEN, GOOGLE_SERVICE_ACCOUNT_JSON, FTP_HOST, FTP_USER, FTP_PASSWORD. Without them the page uses `src/data/releases.json` and covers in `src/images`.

@@ -237,7 +237,9 @@ def _thumb(rel, find_image_fn, image_fn):
     alt = "Cover for " + rel["title"]
     if key and key in MEDIA.get("covers", []):
         poster = f"/media/covers/{key}.jpg"
-        inner = f'<img src="{E(poster)}" alt="{E(alt)}" loading="lazy" decoding="async">'
+        fallback = E(f'<span class="clip-nocover"><span>{E(rel["title"])}</span></span>')
+        inner = (f'<img src="{E(poster)}" alt="{E(alt)}" loading="lazy" decoding="async" '
+                 f'onerror="this.outerHTML=this.dataset.fallback" data-fallback="{fallback}">')
     elif cover and find_image_fn(cover):
         poster = find_image_fn(cover)
         inner = image_fn(cover, alt)

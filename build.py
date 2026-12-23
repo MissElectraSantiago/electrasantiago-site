@@ -552,6 +552,9 @@ RewriteRule ^ https://electrasantiago.com%{REQUEST_URI} [L,R=301]
 # No X-Robots-Tag header here: a host check could mark the real pages noindex on Hostinger.
 # Copies on other addresses are covered by each page's canonical link to electrasantiago.com.
 
+# Release covers and trailers live beside public_html so deploys don't wipe them
+RewriteRule ^media/(covers|trailers)/([0-9a-f]{32}\.(?:jpg|mp4))$ /release-media.php?k=$1&f=$2 [L,QSA]
+
 # Pages that were merged into others
 RewriteRule ^custom-femdom-video/?$ /online-fetish-domination#custom [NE,R=301,L]
 
