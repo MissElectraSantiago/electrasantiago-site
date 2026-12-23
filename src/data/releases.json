@@ -1,36 +1,75 @@
 {
-  "_about": "Backup list for the 'New release' spot on /gallery. When the NOTION_TOKEN secret is set, the build reads Notion instead. Without it, the build shows the newest entry here whose date has arrived (New York date).",
-  "releases": [
-    {"date": "2026-12-18", "title": "Latex Sissy Training POV 2: Two Dommes, One Trans Cock",
-     "teaser": "You've got the hair, the makeup, the lingerie and the shoes. Now Athie and I are taking you for a test drive.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35271047?source=cw_share",
-               "ManyVids": "https://www.manyvids.com/Video/8072574/Latex-Sissy-Training-POV-2-Two-Dommes-One-Trans-Cock/",
-               "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6832027"}},
-    {"date": "2026-12-22", "title": "Humiliation Cock Milking: Milked, Denied and Relocked",
-     "teaser": "It's been five days since my sub came, so I'm going to see how many times I can edge him and milk him. I'm lying across the bed in black lace, and I put my feet in his face first.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35307293?source=cw_share",
-               "ManyVids": "https://www.manyvids.com/Video/8085287/Humiliation-Cock-Milking-Milked-Denied-and-Relocked/"}},
-    {"date": "2026-12-25", "title": "Latex Chastity Orgasm: Trans Slut Cums in a Tiny Cage",
-     "teaser": "Look at that little thing. It's almost completely flat.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35267331?source=cw_share",
-               "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830458",
-               "Clips.com": "https://www.clips.com/r/6R0t64?ref=SILU2KYB"}},
-    {"date": "2027-01-05", "title": "Cruel Latex Chastity Training: Locked, Plugged, Denied",
-     "teaser": "Step one, I put you in the smallest chastity cage I can find and I wear the key.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35279109?source=cw_share",
-               "ManyVids": "https://www.manyvids.com/Video/8075140/Cruel-Latex-Chastity-Training-Locked-Plugged-Denied/",
-               "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6835447"}},
-    {"date": "2027-01-08", "title": "Cruel Bladder Control POV: Bound, Gagged and Caged",
-     "teaser": "How did you get yourself into this predicament? You've been holding it for so long already, and then you ran into me.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35267217?source=cw_share",
-               "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830566"}},
-    {"date": "2027-01-19", "title": "Cruel Ruined Orgasm JOI: 2 Orgasms, Only 1 Feels Good",
-     "teaser": "You're going to stroke your cock exactly the way I tell you to, and you're going to love obeying me.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35267377?source=cw_share",
-               "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830638"}},
-    {"date": "2027-01-26", "title": "Mutual Masturbation JOI: Cum When Mistress Cums",
-     "teaser": "You're going to be a good boy, sit there and watch me use this vibrator on my pussy, because my pleasure comes before yours.",
-     "links": {"Clips4Sale": "https://t.clips4sale.com/z/c/35267611?source=cw_share",
-               "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830716"}}
-  ]
+ "_about": "Backup list for the New release spot and Recent releases grid on /gallery. When the NOTION_TOKEN secret is set, the build reads Notion instead. Without it, the build shows the entries here whose date has arrived (New York date), newest first. cover = photo in src/images (no extension); trailer = path of a short preview video on the site.",
+ "releases": [
+  {
+   "date": "2026-12-18",
+   "title": "Latex Sissy Training POV 2: Two Dommes, One Trans Cock",
+   "teaser": "You've got the hair, the makeup, the lingerie and the shoes. Now Athie and I are taking you for a test drive.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35271047?source=cw_share",
+    "ManyVids": "https://www.manyvids.com/Video/8072574/Latex-Sissy-Training-POV-2-Two-Dommes-One-Trans-Cock/",
+    "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6832027",
+    "Clips.com": "https://www.clips.com/clips/83840-latex-sissy-training-pov-2-two-dommes-one-trans-cock"
+   },
+   "cover": "clip-83840"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Humiliation Cock Milking: Milked, Denied and Relocked",
+   "teaser": "It's been five days since my sub came, so I'm going to see how many times I can edge him and milk him. I'm lying across the bed in black lace, and I put my feet in his face first.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35307293?source=cw_share",
+    "ManyVids": "https://www.manyvids.com/Video/8085287/Humiliation-Cock-Milking-Milked-Denied-and-Relocked/",
+    "Clips.com": "https://www.clips.com/clips/85020-humiliation-cock-milking-milked-denied-and-relocked"
+   },
+   "cover": "clip-85020"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Latex Chastity Orgasm: Trans Slut Cums in a Tiny Cage",
+   "teaser": "Look at that little thing. It's almost completely flat.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35267331?source=cw_share",
+    "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830458",
+    "Clips.com": "https://www.clips.com/r/6R0t64?ref=SILU2KYB"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "title": "Cruel Latex Chastity Training: Locked, Plugged, Denied",
+   "teaser": "Step one, I put you in the smallest chastity cage I can find and I wear the key.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35279109?source=cw_share",
+    "ManyVids": "https://www.manyvids.com/Video/8075140/Cruel-Latex-Chastity-Training-Locked-Plugged-Denied/",
+    "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6835447"
+   }
+  },
+  {
+   "date": "2027-01-08",
+   "title": "Cruel Bladder Control POV: Bound, Gagged and Caged",
+   "teaser": "How did you get yourself into this predicament? You've been holding it for so long already, and then you ran into me.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35267217?source=cw_share",
+    "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830566"
+   }
+  },
+  {
+   "date": "2027-01-19",
+   "title": "Cruel Ruined Orgasm JOI: 2 Orgasms, Only 1 Feels Good",
+   "teaser": "You're going to stroke your cock exactly the way I tell you to, and you're going to love obeying me.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35267377?source=cw_share",
+    "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830638"
+   }
+  },
+  {
+   "date": "2027-01-26",
+   "title": "Mutual Masturbation JOI: Cum When Mistress Cums",
+   "teaser": "You're going to be a good boy, sit there and watch me use this vibrator on my pussy, because my pleasure comes before yours.",
+   "links": {
+    "Clips4Sale": "https://t.clips4sale.com/z/c/35267611?source=cw_share",
+    "IWantClips": "https://iwantclips.com/store/1173810/electrasantiago/6830716"
+   }
+  }
+ ]
 }

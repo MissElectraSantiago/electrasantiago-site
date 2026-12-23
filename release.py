@@ -101,9 +101,10 @@ def _sections(page_id):
         cursor = r.get("next_cursor")
 
 
-def from_notion(today):
+def from_notion(today, n):
     body = {"filter": {"property": "Release Date", "date": {"on_or_before": today.isoformat()}},
-            "sorts": [{"property": "Release Date", "direction": "descending"}], "page_size": 25}
+            "sorts": [{"property": "Release Date", "direction": "descending"}], "page_size": 40}
+    out = []
     for page in _notion("POST", f"/databases/{DATABASE_ID}/query", body).get("results", []):
         props = page["properties"]
         links = {label: clean_url(_prop(props.get(key))) for key, label in STORES}
@@ -111,83 +112,119 @@ def from_notion(today):
         if not links:
             continue
         sec = _sections(page["id"])
-        return {"date": (props.get("Release Date", {}).get("date") or {}).get("start", "")[:10],
-                "title": sec.get("manyvids title") or _prop(props.get("Title")),
-                "teaser": teaser(sec.get("description", "")),
-                "links": links}
-    return None
+        key = page["id"].replace("-", "")
+        out.append({"date": (props.get("Release Date", {}).get("date") or {}).get("start", "")[:10],
+                    "title": sec.get("manyvids title") or _prop(props.get("Title")),
+                    "teaser": teaser(sec.get("description", "")),
+                    "links": links, "cover": f"rel-{key}", "trailer": f"/media/trailers/{key}.mp4"})
+        if len(out) >= n:
+            break
+    return out
 
 
 # ---------- backup list ----------
 
-def from_file(path, today):
+def from_file(path, today, n):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     due = [r for r in data.get("releases", [])
            if r.get("date", "") <= today.isoformat() and any(clean_url(u) for u in r.get("links", {}).values())]
-    return max(due, key=lambda r: r["date"]) if due else None
+    return sorted(due, key=lambda r: r["date"], reverse=True)[:n]
 
 
-def latest(data_file, today=None):
+def recent(data_file, today=None, n=7):
+    """Newest released clips first (the first one is the New release spot)."""
     today = today or today_ny()
     if os.environ.get("NOTION_TOKEN", "").strip():
         try:
-            rel = from_notion(today)
-            print(f"New release spot: from Notion: {rel['title'] if rel else 'none due'}")
-            if rel:
-                return rel
-        except Exception as e:  # never break the site build over this spot
-            print(f"New release spot: Notion failed ({e}); using {Path(data_file).name}")
-    rel = from_file(data_file, today)
-    print(f"New release spot: from {Path(data_file).name}: {rel['title'] if rel else 'none due'}")
-    return rel
+            rels = from_notion(today, n)
+            print(f"Releases: from Notion: {len(rels)}")
+            if rels:
+                return rels
+        except Exception as e:  # never break the site build over this
+            print(f"Releases: Notion failed ({e}); using {Path(data_file).name}")
+    rels = from_file(data_file, today, n)
+    print(f"Releases: from {Path(data_file).name}: {len(rels)}")
+    return rels
 
 
-def render(rel):
-    """HTML for the spot, or '' when there's nothing to show."""
+def latest(data_file, today=None):
+    rels = recent(data_file, today, 1)
+    return rels[0] if rels else None
+
+
+STORE_ORDER = ["Clips4Sale", "Clips.com", "ManyVids", "IWantClips"]
+E = lambda x: html.escape(str(x), quote=True)
+
+
+def _links(rel):
+    links = [(k, clean_url(v)) for k, v in rel.get("links", {}).items() if clean_url(v)]
+    return sorted(links, key=lambda kv: STORE_ORDER.index(kv[0]) if kv[0] in STORE_ORDER else 99)
+
+
+def _when(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
+
+
+def _buttons(rel, small=False):
+    """Clips4Sale and Clips.com as buttons, any other store as a small link."""
+    main = [(k, u) for k, u in _links(rel) if k in ("Clips4Sale", "Clips.com")]
+    rest = [(k, u) for k, u in _links(rel) if k not in ("Clips4Sale", "Clips.com")]
+    if not main:
+        main, rest = rest[:1], rest[1:]
+    sm = " btn-sm" if small else ""
+    btns = "".join(f'<a class="btn {"btn-red" if i == 0 else "btn-ghost"}{sm}" href="{E(u)}" rel="noopener">Buy on {E(k)}</a>'
+                   for i, (k, u) in enumerate(main))
+    also = "".join(f' <a href="{E(u)}" rel="noopener">{E(k)}</a>' for k, u in rest)
+    also = f'<p class="clip-also small muted">Also on{also}</p>' if also else ""
+    return f'<div class="btn-row">{btns}</div>{also}'
+
+
+def _thumb(rel, find_image_fn, image_fn):
+    cover = rel.get("cover", "")
+    first = _links(rel)[0][1] if _links(rel) else "#"
+    has = bool(cover and find_image_fn(cover))
+    inner = image_fn(cover, "Cover for " + rel["title"]) if has else \
+        f'<span class="clip-nocover"><span>{E(rel["title"])}</span></span>'
+    trailer = rel.get("trailer") or ""
+    poster = find_image_fn(cover) if has else ""
+    return (f'<a class="clip-thumb" href="{E(first)}" rel="noopener" data-trailer="{E(trailer)}" data-poster="{E(poster or "")}">'
+            f'{inner}<span class="clip-play" aria-hidden="true"></span></a>')
+
+
+def render(rel, find_image_fn=lambda n: None, image_fn=None):
+    """HTML for the New release spot, or '' when there's nothing to show."""
     if not rel:
         return ""
-    e = lambda s: html.escape(str(s), quote=True)
-    d = dt.date.fromisoformat(rel["date"])
-    when = f"{d.strftime('%B')} {d.day}, {d.year}"
-    order = [label for _, label in STORES]
-    links = [(k, clean_url(v)) for k, v in sorted(rel["links"].items(),
-             key=lambda kv: order.index(kv[0]) if kv[0] in order else 99) if clean_url(v)]
-    btns = "".join(f'<a class="btn {"btn-red" if i == 0 else "btn-ghost"}" href="{e(u)}" rel="noopener">'
-                   f'{"Watch it on " if i == 0 else ""}{e(k)}</a>' for i, (k, u) in enumerate(links))
-    blurb = f'<p class="muted">{e(rel["teaser"])}</p>' if rel.get("teaser") else ""
+    blurb = f'<p class="muted">{E(rel["teaser"])}</p>' if rel.get("teaser") else ""
+    thumb = _thumb(rel, find_image_fn, image_fn) if image_fn else ""
     return ('<section class="section" id="new-release" aria-labelledby="new-release-title">'
-            '<div class="wrap"><article class="card release">'
+            f'<div class="wrap"><article class="card release{" has-thumb" if thumb else ""}">{thumb}<div class="release-body stack">'
             '<p class="eyebrow">New release <span class="release-date">Out '
-            f'<time datetime="{e(rel["date"])}">{e(when)}</time></span></p>'
-            f'<h2 id="new-release-title">{e(rel["title"])}</h2>{blurb}'
-            f'<div class="btn-row">{btns}</div></article></div></section>')
+            f'<time datetime="{E(rel["date"])}">{E(_when(rel["date"]))}</time></span></p>'
+            f'<h2 id="new-release-title">{E(rel["title"])}</h2>{blurb}'
+            f'{_buttons(rel)}</div></article></div></section>')
 
 
-# ---------- top sellers ({{top_clips}}) ----------
-
-def render_top_clips(data_file, image_fn):
-    """Grid of clips from src/data/top-clips.json: cover, title, length, buy buttons."""
-    clips = json.loads(Path(data_file).read_text(encoding="utf-8")).get("clips", [])
-    e = lambda s: html.escape(str(s), quote=True)
-    cards = []
-    for c in clips:
-        links = [(k, clean_url(v)) for k, v in c.get("links", {}).items() if clean_url(v)]
-        if not links:
-            continue
-        main_name, main_url = links[0]
-        also = "".join(f' <a href="{e(u)}" rel="noopener">{e(k)}</a>' for k, u in links[1:])
-        also = f'<p class="clip-also small muted">Also on{also}</p>' if also else ""
-        mins = c.get("length", "")
-        meta = f'<p class="clip-meta small muted">{e(mins)}</p>' if mins else ""
-        cards.append(
-            f'<article class="clip-card"><a class="clip-thumb" href="{e(main_url)}" rel="noopener">'
-            f'{image_fn(c.get("cover", ""), "Cover for " + c["title"])}</a>'
-            f'<div class="clip-body"><h3>{e(c["title"])}</h3>{meta}'
-            f'<div class="btn-row"><a class="btn btn-red btn-sm" href="{e(main_url)}" rel="noopener">Buy on {e(main_name)}</a></div>'
-            f'{also}</div></article>')
-    if not cards:
+def render_recent(rels, find_image_fn, image_fn):
+    """Grid of the releases before the newest one."""
+    if not rels:
         return ""
-    return ('<section class="section" id="top-clips" aria-labelledby="top-clips-title"><div class="wrap stack-lg">'
-            '<div class="stack"><p class="eyebrow">Top sellers</p><h2 id="top-clips-title">My most wanted clips</h2>'
-            '<p class="muted">The clips my pets buy the most. Pick one and do as you&rsquo;re told.</p></div>'
-            f'<div class="clip-grid">{"".join(cards)}</div></div></section>')
+    cards = "".join(
+        f'<article class="clip-card">{_thumb(r, find_image_fn, image_fn)}<div class="clip-body">'
+        f'<p class="clip-meta small muted">Out <time datetime="{E(r["date"])}">{E(_when(r["date"]))}</time></p>'
+        f'<h3>{E(r["title"])}</h3>{_buttons(r, small=True)}</div></article>' for r in rels)
+    return ('<section class="section" id="recent-releases" aria-labelledby="recent-title"><div class="wrap stack-lg">'
+            '<div class="stack"><p class="eyebrow">Recent releases</p><h2 id="recent-title">Fresh from my studio</h2>'
+            '<p class="muted">Hover over a clip, or scroll to it on your phone, to watch the trailer. Then buy it and do as you&rsquo;re told.</p></div>'
+            f'<div class="clip-grid">{cards}</div></div></section>')
+
+
+TRAILER_JS = """<script>(function(){var still=matchMedia("(prefers-reduced-motion: reduce)").matches,lite=navigator.connection&&navigator.connection.saveData;if(still||lite)return;
+var touch=matchMedia("(hover: none)").matches;
+function vid(a){var v=a.querySelector("video");if(v)return v;var src=a.getAttribute("data-trailer");if(!src)return null;v=document.createElement("video");v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="none";var p=a.getAttribute("data-poster");if(p)v.poster=p;v.src=src;v.className="clip-video";v.onerror=function(){v.remove();a.classList.remove("playing")};a.appendChild(v);return v}
+function on(a){var v=vid(a);if(!v)return;a.classList.add("playing");var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function off(a){var v=a.querySelector("video");a.classList.remove("playing");if(v)v.pause()}
+var all=document.querySelectorAll(".clip-thumb[data-trailer]:not([data-trailer=''])");
+if(touch&&"IntersectionObserver"in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on(e.target):off(e.target)})},{threshold:.75});all.forEach(function(a){io.observe(a)})}
+else all.forEach(function(a){a.addEventListener("mouseenter",function(){on(a)});a.addEventListener("mouseleave",function(){off(a)});a.addEventListener("focus",function(){on(a)});a.addEventListener("blur",function(){off(a)})});})();</script>"""

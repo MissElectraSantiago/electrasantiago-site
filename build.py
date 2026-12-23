@@ -221,10 +221,11 @@ def expand(body, posts):
                   body)
     body = body.replace("{{post_list}}", '<div class="cards">' + "".join(post_card(p) for p in posts) + "</div>")
     body = body.replace("{{telegram_dm}}", SITE["telegram_dm"]).replace("{{telegram}}", SITE["telegram"]).replace("{{email}}", esc(SITE["email"]))
-    if "{{top_clips}}" in body:
-        body = body.replace("{{top_clips}}", release.render_top_clips(SRC / "data" / "top-clips.json", image))
-    if "{{latest_release}}" in body:
-        body = body.replace("{{latest_release}}", release.render(LATEST_RELEASE()))
+    if "{{latest_release}}" in body or "{{recent_releases}}" in body:
+        rels = RECENT_RELEASES()
+        body = body.replace("{{latest_release}}", release.render(rels[0] if rels else None, find_image, image))
+        body = body.replace("{{recent_releases}}", release.render_recent(rels[1:], find_image, image)
+                            + (release.TRAILER_JS if rels else ""))
     body = body.replace("{{mentorship_endpoint}}", esc(SITE["forms"]["mentorship_endpoint"]))
     return body
 
@@ -232,10 +233,10 @@ def expand(body, posts):
 _latest = []
 
 
-def LATEST_RELEASE():
-    """The newest release, looked up once per build (see release.py)."""
+def RECENT_RELEASES():
+    """The newest releases, looked up once per build (see release.py)."""
     if not _latest:
-        _latest.append(release.latest(SRC / "data" / "releases.json"))
+        _latest.append(release.recent(SRC / "data" / "releases.json"))
     return _latest[0]
 
 

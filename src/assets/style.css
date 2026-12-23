@@ -483,12 +483,12 @@ html::after {
 .card.release h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.05; }
 .release-date { color: var(--muted); margin-left: .6rem; letter-spacing: .14em; }
 
-/* Top sellers grid on /gallery */
+/* Recent releases grid on /gallery */
 .clip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 1000px) { .clip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .clip-grid { grid-template-columns: minmax(0, 1fr); } }
 .clip-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
-.clip-thumb { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.clip-thumb { display: block; position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
 .clip-thumb img, .clip-thumb .ph { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .clip-card:hover .clip-thumb img { transform: scale(1.04); }
 .clip-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
@@ -499,3 +499,15 @@ html::after {
 .clip-also { margin: 0; }
 .clip-also a { margin-left: .4rem; }
 @media (prefers-reduced-motion: reduce) { .clip-thumb img { transition: none; } .clip-card:hover .clip-thumb img { transform: none; } }
+
+/* Cover that turns into the trailer (hover on desktop, scrolled into view on phones) */
+.clip-thumb .clip-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s ease; }
+.clip-thumb.playing .clip-video { opacity: 1; }
+.clip-play { position: absolute; left: .75rem; bottom: .75rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.35); }
+.clip-play::after { content: ""; position: absolute; left: 52%; top: 50%; transform: translate(-40%, -50%); border-style: solid; border-width: .45rem 0 .45rem .75rem; border-color: transparent transparent transparent #fff; }
+.clip-thumb[data-trailer=""] .clip-play, .clip-thumb.playing .clip-play { display: none; }
+.clip-nocover { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; background: radial-gradient(80% 80% at 30% 20%, color-mix(in srgb, var(--red) 35%, transparent), transparent 70%), #0d0b10; font: 600 1.1rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; color: #fff; }
+.card.release.has-thumb { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.25rem); align-items: center; max-width: none; }
+.card.release .clip-thumb { border-radius: calc(var(--radius) - 2px); }
+@media (max-width: 860px) { .card.release.has-thumb { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .clip-thumb .clip-video { transition: none; } }
