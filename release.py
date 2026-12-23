@@ -161,6 +161,11 @@ def recent(data_file, today=None, n=7):
             rels = from_notion(today, n)
             print(f"Releases: from Notion: {len(rels)}")
             if rels:
+                # use a cover kept in src/images (named in the data file) until the web host has one
+                saved = {(r.get("date"), r.get("title")): r.get("cover") for r in
+                         json.loads(Path(data_file).read_text(encoding="utf-8")).get("releases", [])}
+                for r in rels:
+                    r.setdefault("cover", saved.get((r["date"], r["title"])) or "")
                 return rels
         except Exception as e:  # never break the site build over this
             print(f"Releases: Notion failed ({e}); using {Path(data_file).name}")

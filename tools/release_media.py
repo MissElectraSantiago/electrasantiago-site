@@ -101,10 +101,27 @@ class Host:
             self.ftp.storbinary(f"STOR {name}", f)
 
 
+def check_drive(rels):
+    """Without the FTP secrets: only check that each title card and trailer can be read from Drive."""
+    drive = drive_session()
+    for r in rels:
+        for what, link in (("title card", r.get("cover_src")), ("trailer", r.get("trailer_src"))):
+            m = DRIVE_ID.search(link or "")
+            if not m:
+                print(f"Release media check: {r['title']}: no {what} link in Notion")
+                continue
+            fid = m.group(1) or m.group(2)
+            resp = drive.get(f"https://www.googleapis.com/drive/v3/files/{fid}?fields=name,size&supportsAllDrives=true", timeout=60)
+            print(f"Release media check: {r['title']}: {what} "
+                  + ("readable" if resp.status_code == 200 else f"NOT readable (HTTP {resp.status_code})"))
+
+
 def main():
     missing = [k for k in NEED if not os.environ.get(k, "").strip()]
     if missing:
         print("Release media: skipped, missing secrets: " + ", ".join(missing))
+        if all(os.environ.get(k, "").strip() for k in ("NOTION_TOKEN", "GOOGLE_SERVICE_ACCOUNT_JSON")):
+            check_drive([r for r in release.recent(ROOT / "src" / "data" / "releases.json") if r.get("key")])
         return
     rels = [r for r in release.recent(ROOT / "src" / "data" / "releases.json") if r.get("key")]
     host = Host()
