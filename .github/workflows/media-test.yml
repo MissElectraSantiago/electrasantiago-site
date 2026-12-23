@@ -1,0 +1,37 @@
+name: Test release media (no publish)
+
+# Test run for the gallery's release cards on the gallery-new-release branch.
+# Makes the covers and trailer previews on the web host and builds the site,
+# but never touches the live branch. Delete this file once the feature is live.
+on:
+  push:
+    branches: [gallery-new-release]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_MEDIA_DIR: ${{ secrets.FTP_MEDIA_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown==3.9 google-auth==2.40.3 requests
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Which secrets are set (names only)
+        run: |
+          for k in NOTION_TOKEN GOOGLE_SERVICE_ACCOUNT_JSON FTP_HOST FTP_USER FTP_PASSWORD FTP_MEDIA_DIR; do
+            if [ -n "${!k}" ]; then echo "$k is set"; else echo "$k is missing"; fi
+          done
+      - run: python tools/release_media.py
+      - run: cat media-manifest.json || true
+      - run: python build.py
+      - name: Release cards as built
+        run: |
+          python -c "import re; s=open('public/gallery.html').read(); [print(m[:600]) for m in re.findall(r'<a class=.clip-thumb.*?</a>', s)]"
