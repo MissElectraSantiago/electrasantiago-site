@@ -18,11 +18,13 @@ import html
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 DATABASE_ID = "369a3117ef6e803ab8d5d4846ce7be09"
+DATA_SOURCE_ID = "369a3117-ef6e-805c-804a-000b9608bfe8"
 NOTION = "https://api.notion.com/v1"
 STORES = [("C4S Link", "Clips4Sale"), ("ManyVids Link", "ManyVids"),
           ("IWC Link", "IWantClips"), ("Clips.com Link", "Clips.com")]
@@ -55,14 +57,32 @@ def teaser(text):
 
 # ---------- Notion ----------
 
-def _notion(method, path, body=None):
+def _notion(method, path, body=None, version="2022-06-28"):
     req = urllib.request.Request(
         f"{NOTION}{path}", method=method,
         data=json.dumps(body).encode() if body is not None else None,
         headers={"Authorization": f"Bearer {os.environ['NOTION_TOKEN'].strip()}",
-                 "Notion-Version": "2022-06-28", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read())
+                 "Notion-Version": version, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read()).get("message", "")
+        except ValueError:
+            msg = ""
+        raise RuntimeError(f"Notion {path}: HTTP {e.code} {msg}".strip()) from None
+
+
+def _query(body):
+    """Rows of Content Workflow. Newer Notion databases are queried through their data source."""
+    try:
+        return _notion("POST", f"/data_sources/{DATA_SOURCE_ID}/query", body, version="2025-09-03")
+    except RuntimeError as first:
+        try:
+            return _notion("POST", f"/databases/{DATABASE_ID}/query", body)
+        except RuntimeError as second:
+            raise RuntimeError(f"{first}; {second}") from None
 
 
 def _plain(rich):
@@ -105,7 +125,7 @@ def from_notion(today, n):
     body = {"filter": {"property": "Release Date", "date": {"on_or_before": today.isoformat()}},
             "sorts": [{"property": "Release Date", "direction": "descending"}], "page_size": 40}
     out = []
-    for page in _notion("POST", f"/databases/{DATABASE_ID}/query", body).get("results", []):
+    for page in _query(body).get("results", []):
         props = page["properties"]
         links = {label: clean_url(_prop(props.get(key))) for key, label in STORES}
         links = {k: v for k, v in links.items() if v}
