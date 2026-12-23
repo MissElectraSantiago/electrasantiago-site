@@ -477,3 +477,8 @@ html::after {
 .mylist-form label { display: grid; gap: 0.25rem; font-size: 0.9rem; }
 .mylist-form input { font: inherit; padding: 0.6rem 0.7rem; border-radius: var(--radius); border: 1px solid var(--line); background: var(--ink); color: var(--text); }
 .mylist-form p { margin: 0; }
+
+/* New release spot on /gallery (filled from Notion at build time) */
+.card.release { border-left: 4px solid var(--red); padding: clamp(1.5rem, 4vw, 2.5rem); gap: 1rem; max-width: 900px; }
+.card.release h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.05; }
+.release-date { color: var(--muted); margin-left: .6rem; letter-spacing: .14em; }

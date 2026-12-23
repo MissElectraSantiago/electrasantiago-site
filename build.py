@@ -22,6 +22,8 @@ from pathlib import Path
 
 import markdown
 
+import release
+
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 PREVIEW = "--preview" in sys.argv
@@ -219,8 +221,20 @@ def expand(body, posts):
                   body)
     body = body.replace("{{post_list}}", '<div class="cards">' + "".join(post_card(p) for p in posts) + "</div>")
     body = body.replace("{{telegram_dm}}", SITE["telegram_dm"]).replace("{{telegram}}", SITE["telegram"]).replace("{{email}}", esc(SITE["email"]))
+    if "{{latest_release}}" in body:
+        body = body.replace("{{latest_release}}", release.render(LATEST_RELEASE()))
     body = body.replace("{{mentorship_endpoint}}", esc(SITE["forms"]["mentorship_endpoint"]))
     return body
+
+
+_latest = []
+
+
+def LATEST_RELEASE():
+    """The newest release, looked up once per build (see release.py)."""
+    if not _latest:
+        _latest.append(release.latest(SRC / "data" / "releases.json"))
+    return _latest[0]
 
 
 # ---------- structured data ----------

@@ -6,7 +6,7 @@ on:
   push:
     branches: [main]
   # Daily rebuild at 13:00 UTC (8 AM US Eastern, midnight Sydney) so posts dated
-  # in the future go live on their date.
+  # in the future go live on their date, and the New release spot on /gallery moves on.
   schedule:
     - cron: "0 13 * * *"
   workflow_dispatch:
@@ -24,6 +24,9 @@ jobs:
           python-version: "3.12"
       - run: pip install markdown==3.9
       - run: python build.py
+        env:
+          # Optional: lets the New release spot on /gallery read Notion (see release.py)
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       - name: Publish to the live branch
         run: |
           cd public
