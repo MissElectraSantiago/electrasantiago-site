@@ -161,3 +161,33 @@ def render(rel):
             f'<time datetime="{e(rel["date"])}">{e(when)}</time></span></p>'
             f'<h2 id="new-release-title">{e(rel["title"])}</h2>{blurb}'
             f'<div class="btn-row">{btns}</div></article></div></section>')
+
+
+# ---------- top sellers ({{top_clips}}) ----------
+
+def render_top_clips(data_file, image_fn):
+    """Grid of clips from src/data/top-clips.json: cover, title, length, buy buttons."""
+    clips = json.loads(Path(data_file).read_text(encoding="utf-8")).get("clips", [])
+    e = lambda s: html.escape(str(s), quote=True)
+    cards = []
+    for c in clips:
+        links = [(k, clean_url(v)) for k, v in c.get("links", {}).items() if clean_url(v)]
+        if not links:
+            continue
+        main_name, main_url = links[0]
+        also = "".join(f' <a href="{e(u)}" rel="noopener">{e(k)}</a>' for k, u in links[1:])
+        also = f'<p class="clip-also small muted">Also on{also}</p>' if also else ""
+        mins = c.get("length", "")
+        meta = f'<p class="clip-meta small muted">{e(mins)}</p>' if mins else ""
+        cards.append(
+            f'<article class="clip-card"><a class="clip-thumb" href="{e(main_url)}" rel="noopener">'
+            f'{image_fn(c.get("cover", ""), "Cover for " + c["title"])}</a>'
+            f'<div class="clip-body"><h3>{e(c["title"])}</h3>{meta}'
+            f'<div class="btn-row"><a class="btn btn-red btn-sm" href="{e(main_url)}" rel="noopener">Buy on {e(main_name)}</a></div>'
+            f'{also}</div></article>')
+    if not cards:
+        return ""
+    return ('<section class="section" id="top-clips" aria-labelledby="top-clips-title"><div class="wrap stack-lg">'
+            '<div class="stack"><p class="eyebrow">Top sellers</p><h2 id="top-clips-title">My most wanted clips</h2>'
+            '<p class="muted">The clips my pets buy the most. Pick one and do as you&rsquo;re told.</p></div>'
+            f'<div class="clip-grid">{"".join(cards)}</div></div></section>')

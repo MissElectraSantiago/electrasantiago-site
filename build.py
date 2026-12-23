@@ -221,6 +221,8 @@ def expand(body, posts):
                   body)
     body = body.replace("{{post_list}}", '<div class="cards">' + "".join(post_card(p) for p in posts) + "</div>")
     body = body.replace("{{telegram_dm}}", SITE["telegram_dm"]).replace("{{telegram}}", SITE["telegram"]).replace("{{email}}", esc(SITE["email"]))
+    if "{{top_clips}}" in body:
+        body = body.replace("{{top_clips}}", release.render_top_clips(SRC / "data" / "top-clips.json", image))
     if "{{latest_release}}" in body:
         body = body.replace("{{latest_release}}", release.render(LATEST_RELEASE()))
     body = body.replace("{{mentorship_endpoint}}", esc(SITE["forms"]["mentorship_endpoint"]))
