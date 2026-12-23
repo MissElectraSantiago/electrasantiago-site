@@ -10,7 +10,7 @@ clip is only processed once.
 It writes media-manifest.json for build.py: which covers and trailers are on the host.
 It does nothing (and never fails the build) unless these secrets are set:
   NOTION_TOKEN, GOOGLE_SERVICE_ACCOUNT_JSON, FTP_HOST, FTP_USER, FTP_PASSWORD
-Optional: FTP_MEDIA_DIR (folder on the host, default "media"), PREVIEW_START (seconds, default 1),
+Optional: FTP_MEDIA_DIR (folder on the host; default: media inside the site's public_html, found by itself), PREVIEW_START (seconds, default 1),
 PREVIEW_SECONDS (default 10).
 """
 import ftplib
@@ -74,14 +74,29 @@ def make_preview(src, out):
 
 class Host:
     def __init__(self):
-        self.ftp = ftplib.FTP_TLS(os.environ["FTP_HOST"].strip(), timeout=120)
-        self.ftp.login(os.environ["FTP_USER"].strip(), os.environ["FTP_PASSWORD"])
+        host = re.sub(r"^[a-z]+://", "", os.environ["FTP_HOST"].strip()).strip("/")
+        self.ftp = ftplib.FTP_TLS(host, timeout=120)
+        self.ftp.login(os.environ["FTP_USER"].strip(), os.environ["FTP_PASSWORD"].strip())
         self.ftp.prot_p()
-        self.base = (os.environ.get("FTP_MEDIA_DIR") or "media").strip("/")
+        self.base = (os.environ.get("FTP_MEDIA_DIR") or self._find_site_root() + "/media").strip("/")
+        print(f"Release media: host folder {self.base}")
+
+    def _find_site_root(self):
+        """Hostinger's main FTP login opens above the website: find its public_html."""
+        top = set(self.ftp.nlst())
+        if "public_html" in top:
+            return "public_html"
+        if "domains" in top:
+            self.ftp.cwd("domains")
+            sites = set(self.ftp.nlst())
+            self.ftp.cwd("/")
+            if "electrasantiago.com" in sites:
+                return "domains/electrasantiago.com/public_html"
+        return ""
 
     def _cd(self, sub):
         self.ftp.cwd("/")
-        for part in f"{self.base}/{sub}".split("/"):
+        for part in f"{self.base}/{sub}".strip("/").split("/"):
             try:
                 self.ftp.cwd(part)
             except ftplib.error_perm:
