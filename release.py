@@ -116,7 +116,9 @@ def from_notion(today, n):
         out.append({"date": (props.get("Release Date", {}).get("date") or {}).get("start", "")[:10],
                     "title": sec.get("manyvids title") or _prop(props.get("Title")),
                     "teaser": teaser(sec.get("description", "")),
-                    "links": links, "cover": f"rel-{key}", "trailer": f"/media/trailers/{key}.mp4"})
+                    "links": links, "key": key,
+                    "trailer_src": _prop(props.get("Trailer Link")),
+                    "cover_src": _prop(props.get("Title Card Link"))})
         if len(out) >= n:
             break
     return out
@@ -176,14 +178,37 @@ def _buttons(rel, small=False):
     return f'<div class="btn-row">{btns}</div>'
 
 
+def _manifest():
+    """What tools/release_media.py has put on the web host this run: {"covers": [...], "trailers": [...]}."""
+    f = Path(__file__).resolve().parent / "media-manifest.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+MEDIA = _manifest()
+
+
 def _thumb(rel, find_image_fn, image_fn):
+    """Title card, and the clip's own trailer, from the web host when release_media.py made them,
+    otherwise from src/images and the data file."""
+    key = rel.get("key", "")
     cover = rel.get("cover", "")
     first = _links(rel)[0][1] if _links(rel) else "#"
-    has = bool(cover and find_image_fn(cover))
-    inner = image_fn(cover, "Cover for " + rel["title"]) if has else \
-        f'<span class="clip-nocover"><span>{E(rel["title"])}</span></span>'
+    alt = "Cover for " + rel["title"]
+    if key and key in MEDIA.get("covers", []):
+        poster = f"/media/covers/{key}.jpg"
+        inner = f'<img src="{E(poster)}" alt="{E(alt)}" loading="lazy" decoding="async">'
+    elif cover and find_image_fn(cover):
+        poster = find_image_fn(cover)
+        inner = image_fn(cover, alt)
+    else:
+        poster = ""
+        inner = f'<span class="clip-nocover"><span>{E(rel["title"])}</span></span>'
     trailer = rel.get("trailer") or ""
-    poster = find_image_fn(cover) if has else ""
+    if key and key in MEDIA.get("trailers", []):
+        trailer = f"/media/trailers/{key}.mp4"
     return (f'<a class="clip-thumb" href="{E(first)}" rel="noopener" data-trailer="{E(trailer)}" data-poster="{E(poster or "")}">'
             f'{inner}<span class="clip-play" aria-hidden="true"></span></a>')
 
