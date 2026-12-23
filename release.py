@@ -167,17 +167,13 @@ def _when(iso):
 
 
 def _buttons(rel, small=False):
-    """Clips4Sale and Clips.com as buttons, any other store as a small link."""
-    main = [(k, u) for k, u in _links(rel) if k in ("Clips4Sale", "Clips.com")]
-    rest = [(k, u) for k, u in _links(rel) if k not in ("Clips4Sale", "Clips.com")]
-    if not main:
-        main, rest = rest[:1], rest[1:]
+    """A button for every store that has a link in Notion: Clips4Sale (red) first, then
+    Clips.com, ManyVids and IWantClips. A store gets its button on the first daily
+    rebuild after its link is added."""
     sm = " btn-sm" if small else ""
     btns = "".join(f'<a class="btn {"btn-red" if i == 0 else "btn-ghost"}{sm}" href="{E(u)}" rel="noopener">Buy on {E(k)}</a>'
-                   for i, (k, u) in enumerate(main))
-    also = "".join(f' <a href="{E(u)}" rel="noopener">{E(k)}</a>' for k, u in rest)
-    also = f'<p class="clip-also small muted">Also on{also}</p>' if also else ""
-    return f'<div class="btn-row">{btns}</div>{also}'
+                   for i, (k, u) in enumerate(_links(rel)))
+    return f'<div class="btn-row">{btns}</div>'
 
 
 def _thumb(rel, find_image_fn, image_fn):
