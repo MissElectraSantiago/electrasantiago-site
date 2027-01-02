@@ -5,20 +5,6 @@ description: "How much does a Dominatrix cost? What sets pro domme rates, what y
 search_title: "How Much Does a Dominatrix Cost? | Electra Santiago"
 draft: false
 ---
-A good Dominatrix is not cheap. If she were, you wouldn't trust her with your mind.
-
-You're asking about price because you're close to booking. Good. Let me tell you what you're paying for, what my sessions cost, and how to make sure every minute is worth it.
-
-### What sets a Dominatrix's rates
-
-**Experience.** Reading a submissive in real time, pushing exactly as far as you can go, and knowing when to stop takes years. You're paying for that judgment.
-
-**Preparation.** Before I ever see you, I read your form, plan the session and build it around what you told me. The time you see is only part of the time I spend.
-
-**Safety and privacy.** A professional protects your identity, keeps your secrets and runs her business with care. That costs effort, and it is worth every cent.
-
-**Format.** In-person sessions carry the cost of a space, equipment and travel. Online sessions remove most of that, which is why they are often the easiest place to start.
-
 ### My online session rates
 
 These are my current rates in US dollars for live online sessions:
@@ -33,6 +19,20 @@ These are my current rates in US dollars for live online sessions:
 Thirty minutes is the most popular choice. It gives us time to build, which a short session can't. Prices can change, so check [my session page](/online-fetish-domination) for the latest before you book.
 
 Prefer something to replay on your own time? I also make [custom videos](/online-fetish-domination#custom), written around your fantasy and recorded for you alone.
+
+A good Dominatrix is not cheap. If she were, you wouldn't trust her with your mind.
+
+You're asking about price because you're close to booking. Good. Let me tell you what you're paying for, what my sessions cost, and how to make sure every minute is worth it.
+
+### What sets a Dominatrix's rates
+
+**Experience.** Reading a submissive in real time, pushing exactly as far as you can go, and knowing when to stop takes years. You're paying for that judgment.
+
+**Preparation.** Before I ever see you, I read your form, plan the session and build it around what you told me. The time you see is only part of the time I spend.
+
+**Safety and privacy.** A professional protects your identity, keeps your secrets and runs her business with care. That costs effort, and it is worth every cent.
+
+**Format.** In-person sessions carry the cost of a space, equipment and travel. Online sessions remove most of that, which is why they are often the easiest place to start.
 
 ### What you're not paying for
 
