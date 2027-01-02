@@ -69,4 +69,6 @@ If you are new to all of this, [The Beginner's Guide to BDSM](/the-beginners-gui
 
 Watch first, if you want to see what femdom looks like. My clips are on [my Videos & Pics page](/gallery), with links to every store.
 
+Or read first. My [femdom stories](/femdom-stories) are short, told straight to you, and a good way to feel how it works before you try it.
+
 Then, when you are ready to feel it for yourself, book through [my online session page](/online-fetish-domination). Tell me what draws you to femdom, what your limits are, and what you are aching to try. I will take it from there. 🖤
