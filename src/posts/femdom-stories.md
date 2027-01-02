@@ -197,7 +197,7 @@ Look at yourself. Twitching, flushed, waiting for the next word. That's what obe
 
 You'll finish when I tell you to, not a moment sooner. Tonight, that might not be at all. 😈
 
-*New to JOI? Read [what JOI is](/what-is-joi), then follow my voice in the JOI clips on [Videos & Pics](/gallery#videos).*
+*Want to follow my voice for real? My JOI clips are on [Videos & Pics](/gallery#videos).*
 
 ### One More Edge
 
@@ -365,7 +365,7 @@ On the count of three, open your eyes. One. Two. Three.
 
 Welcome back. How do you feel? 🖤
 
-*Curious how trust and limits work first? Read my guide to [safe words](/bdsm-safe-words-traffic-light-system), then [book a private call](/online-fetish-domination#calls) to go deeper live.*
+*Curious how trust and limits work first? Read my [consent guide](/the-ultimate-consent-guide-for-ethical-kinksters), then [book a private call](/online-fetish-domination#calls) to go deeper live.*
 
 ### Truth or Obey
 
@@ -449,7 +449,7 @@ You said thank you, Mistress. Then you went to start my shower.
 
 That's how every good day begins. 🖤
 
-*Curious how couples live like this? Read [What Is a Female Led Relationship?](/what-is-a-female-led-relationship)*
+*Want to feel what it's like to serve me every day? [Book a private call](/online-fetish-domination#calls).*
 
 ### Want a story of your own?
 
